@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00549C">
+<title>نتيجة التحاليل | مختبرات رويال الطبية</title>
+<link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F7FB;--sf:#fff;--ink:#0E1B2C;--mu:#556377;--ln:#DDE6EF;--br:#00549C;--ac:#1F95AA;--red:#B41824}
+@media(prefers-color-scheme:dark){:root{--bg:#08131F;--sf:#0F1E2E;--ink:#EAF2FA;--mu:#9DB0C4;--ln:#1E3348;--br:#5FB0F0;--red:#FF8A8A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}
+header{background:linear-gradient(160deg,#003A70,#0A1F3A);color:#fff;padding:14px 16px}
+header .w{display:flex;align-items:center;gap:10px}header img{height:34px;background:#fff;border-radius:8px;padding:3px 6px}
+.w{max-width:760px;margin:0 auto}main{padding:20px 16px 48px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;box-shadow:0 2px 10px #003A7012}
+h1{font-size:22px;margin:0 0 6px}p{margin:0 0 12px}.mu{color:var(--mu);font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;font:inherit;font-size:28px;letter-spacing:.4em;text-align:center;direction:ltr;padding:10px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink)}
+input:focus{outline:3px solid #1F95AA55;border-color:var(--ac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;min-height:50px;padding:10px 20px;border-radius:12px;border:0;background:var(--br);color:#fff;cursor:pointer;text-decoration:none}
+.btn.full{width:100%;margin-top:14px}.btn.o{background:transparent;color:var(--br);border:1.5px solid var(--br)}.btn:disabled{opacity:.6}
+.err{color:var(--red);font-weight:600;min-height:1.5em;margin-top:10px}
+.pg{display:block;width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--ln);margin:12px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.note{background:#E6F0F8;color:#0E1B2C;border-radius:12px;padding:12px 14px;font-size:14px}
+@media(prefers-color-scheme:dark){.note{background:#12304B;color:#EAF2FA}}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 40px}
+footer a{color:var(--br)}
+@media print{header,.bar,.note,footer,#f{display:none!important}body{background:#fff}main{padding:0}.card{border:0;box-shadow:none;padding:0}.pg{border:0;margin:0;page-break-after:always;border-radius:0}}
+</style></head><body>
+<header><div class="w"><img src="/logo.png" alt="مختبرات رويال الطبية" width="110" height="34"><b>نتيجة التحاليل</b></div></header>
+<main class="w">
+ <div class="card" id="f">
+  <h1>نتيجتك جاهزة</h1>
+  <p class="mu">لحماية خصوصيتك، اكتب آخر ٤ أرقام من رقم الجوال الذي أُرسل إليه هذا الرابط.</p>
+  <form id="frm" novalidate><label for="d">آخر ٤ أرقام من جوالك</label>
+   <input id="d" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="e">
+   <button class="btn full" id="go">عرض النتيجة</button><div class="err" id="e" role="alert"></div></form>
+ </div>
+ <div id="out" hidden></div>
+</main>
+<footer>مختبرات رويال الطبية · عطبرة · <a href="tel:0117747811" dir="ltr">0117747811</a><br><a href="/">الموقع</a></footer>
+<script type="module">
+import {firebaseConfig} from "/firebase-config.js?v=10";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=getFirestore(initializeApp(firebaseConfig)),$=id=>document.getElementById(id);
+const tok=(location.hash.slice(1)||"").replace(/[^A-Za-z0-9_-]/g,"");
+const toEn=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"");
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+if(tok.length<16){$("f").innerHTML='<h1>الرابط غير مكتمل</h1><p class="mu">افتح الرابط كما وصلك في رسالة الواتساب، أو تواصل مع المختبر.</p><a class="btn" href="https://wa.me/249117747811">تواصل على واتساب</a>'}
+let tries=0;
+$("d").addEventListener("input",e=>{e.target.value=toEn(e.target.value).slice(0,4)});
+$("frm").onsubmit=async e=>{e.preventDefault();const d=toEn($("d").value);if(d.length!==4){$("e").textContent="اكتب ٤ أرقام";return}
+ if(tries>=8){$("e").textContent="محاولات كثيرة. تواصل مع المختبر.";return}
+ tries++;$("go").disabled=true;$("e").textContent="";
+ try{const id=await sha(tok+":"+d),r=await getDoc(doc(db,"rpub",id));
+  if(!r.exists())throw 0;const x=r.data();show(x);
+  if(!x.openedAt)updateDoc(doc(db,"rpub",id),{openedAt:serverTimestamp()}).catch(()=>{});
+ }catch{$("e").textContent="الأرقام غير صحيحة، أو انتهت صلاحية الرابط (٣٠ يوماً).";$("go").disabled=false}};
+function show(x){
+ const exp=x.exp?.toDate?x.exp.toDate():null;
+ $("f").hidden=true;const o=$("out");o.hidden=false;
+ o.innerHTML=`<div class="card"><h1>نتيجة العينة رقم <bdi>${String(x.sample||"").replace(/[<>&"]/g,"")}</bdi></h1>
+ <p class="note">اعرض هذه النتيجة على طبيبك، فهو من يفسرها حسب حالتك. لا تشارك الرابط إلا مع من تثق به.</p>
+ <div class="bar"><button class="btn" id="pr">طباعة أو حفظ PDF</button><button class="btn o" id="sh">إرسال لطبيبي</button></div>
+ <div id="pgs"></div>${exp?`<p class="mu">هذا الرابط صالح حتى ${exp.toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric"})}. احفظ نسخة قبل ذلك.</p>`:""}</div>`;
+ const box=document.getElementById("pgs");(x.pages||[]).forEach((u,i)=>{if(!/^data:image\/(png|jpeg|webp);base64,/.test(u))return;const im=new Image();im.className="pg";im.alt="صفحة "+(i+1)+" من التقرير";im.src=u;box.append(im)});
+ document.getElementById("pr").onclick=()=>print();
+ document.getElementById("sh").onclick=async()=>{const t="نتيجة تحاليلي من مختبرات رويال الطبية: "+location.href;
+  try{if(navigator.share){await navigator.share({title:"نتيجة التحاليل",text:"نتيجة تحاليلي من مختبرات رويال الطبية",url:location.href});return}}catch{}
+  location.href="https://wa.me/?text="+encodeURIComponent(t)};
+}
+</script></body></html>

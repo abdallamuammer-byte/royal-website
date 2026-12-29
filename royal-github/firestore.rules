@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // ضع هنا بريد الموظفين فقط
+    function staff() {
+      return request.auth != null && request.auth.token.email in ['abdallamuammer@gmail.com'];
+    }
+    // الفحوصات: الزائر يقرأ الظاهر منها فقط، والموظف يتحكم بكل شيء
+    match /tests/{id} {
+      allow read: if resource.data.active == true || staff();
+      allow write: if staff();
+    }
+    // الشكاوى والاقتراحات: الزائر يرسل رسالة جديدة فقط ولا يقرأ شيئاً، والموظف يتحكم
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','name','phone','message','status','created'])
+        && request.resource.data.type in ['complaint','suggestion']
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.message is string && request.resource.data.message.size() >= 3 && request.resource.data.message.size() <= 1500
+        && request.resource.data.status == 'new'
+        && request.resource.data.created == request.time;
+      allow read, update, delete: if staff();
+    }
+    // النتائج قبل الإرسال: للموظف فقط
+    match /results/{id} {
+      allow read, write: if staff();
+    }
+    // النتائج المرسلة: تُقرأ فقط بمعرّفها الذي يُحسب من رابط المريض وآخر ٤ أرقام من جواله،
+    // ولا يمكن سردها أو البحث فيها، وتتوقف بعد انتهاء صلاحيتها
+    match /rpub/{id} {
+      allow get: if staff() || resource.data.exp > request.time;
+      allow list: if false;
+      allow create, delete: if staff();
+      allow update: if staff()
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['openedAt'])
+            && request.resource.data.openedAt == request.time);
+    }
+    // طلبات حجز الزيارة: الزائر يرسل طلباً جديداً فقط ولا يقرأ شيئاً، والموظف يتحكم
+    // (النموذج لا يظهر في الموقع إلا إذا فُعّل من تبويب «الحجوزات» في اللوحة)
+    match /bookings/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','date','period','tests','notes','fast','status','created'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 7 && request.resource.data.phone.size() <= 20
+        && request.resource.data.date is string && request.resource.data.date.size() == 10
+        && request.resource.data.period in ['am','pm']
+        && request.resource.data.tests is string && request.resource.data.tests.size() <= 800
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 300
+        && request.resource.data.fast is int && request.resource.data.fast >= 0 && request.resource.data.fast <= 24
+        && request.resource.data.status == 'new'
+        && request.resource.data.created == request.time;
+      allow read, update, delete: if staff();
+    }
+    // إعدادات الموقع (النصوص والتواصل والشعار): قراءة للجميع، وتعديل للموظف فقط
+    // قسم الثقة (المدير الطبي، الفريق، الأجهزة، الترخيص، الفرع): يقرأه الجميع ويعدله الموظف فقط
+    match /trust/{id} {
+      allow read: if true;
+      allow write: if staff();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if staff();
+    }
+    // الإحصاءات: الزائر يسجّل حدثاً مجهول الهوية فقط، والموظف يقرأ
+    match /events/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['k','v','d','t'])
+        && request.resource.data.k in ['visit','search','nores','wa','tel','map','doc','add','pkg','share','print','ics','prices','ask','askno','book']
+        && request.resource.data.v is string && request.resource.data.v.size() <= 60
+        && request.resource.data.d is string && request.resource.data.d.size() == 10
+        && request.resource.data.t == request.time;
+      allow read, delete: if staff();
+    }
+    // الباقات: القراءة للجميع للظاهر منها، والتعديل للموظف
+    match /packages/{id} {
+      allow read: if resource.data.active == true || staff();
+      allow write: if staff();
+    }
+  }
+}

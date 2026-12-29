@@ -1,0 +1,130 @@
+[
+ {
+  "name": "باقة الفحص الشامل",
+  "desc": "فحص عام للصحة، يناسب الفحص السنوي",
+  "icon": "drop",
+  "tests": [
+   "CBC",
+   "Fasting Blood Glucose",
+   "Lipid Profile",
+   "LFT With Enzym",
+   "RFT E",
+   "Vitamin D-25-OH",
+   "TSH",
+   "Urine General"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 1
+ },
+ {
+  "name": "باقة السكري",
+  "desc": "متابعة مرضى السكري ومضاعفاته",
+  "icon": "sugar",
+  "tests": [
+   "Fasting Blood Glucose",
+   "HbA1 C",
+   "Lipid Profile",
+   "Creatinine",
+   "Urine For Microalbuminuria",
+   "Urine General"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 2
+ },
+ {
+  "name": "باقة الغدة الدرقية",
+  "desc": "تقييم نشاط الغدة الدرقية",
+  "icon": "thyroid",
+  "tests": [
+   "TSH",
+   "FT3",
+   "FT4",
+   "Thyroid Peroxidase (TPO)"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 3
+ },
+ {
+  "name": "باقة الأنيميا والحديد",
+  "desc": "البحث عن أسباب فقر الدم ونقص الحديد",
+  "icon": "drop",
+  "tests": [
+   "CBC",
+   "Ferritin",
+   "Serum Iron",
+   "TIBC",
+   "Vitamin B-12",
+   "Folic Acid (Folate)"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 4
+ },
+ {
+  "name": "باقة ما قبل الزواج",
+  "desc": "فحوصات الاطمئنان قبل الزواج",
+  "icon": "shield",
+  "tests": [
+   "Blood Group",
+   "CBC",
+   "HB. Electrophoresis",
+   "HBsAg ELISA",
+   "HCV ELISA",
+   "HIV 1&2 ELISA",
+   "G6PD",
+   "Sickling test"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 5
+ },
+ {
+  "name": "باقة متابعة الحمل",
+  "desc": "فحوصات شائعة للأم الحامل",
+  "icon": "heart",
+  "tests": [
+   "Blood Group",
+   "CBC",
+   "Fasting Blood Glucose",
+   "Urine General",
+   "Rubella IgG,IgM",
+   "HBsAg ELISA",
+   "HIV 1&2 ELISA",
+   "TORCH Profile 4"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 6
+ },
+ {
+  "name": "باقة الكبد والكلى",
+  "desc": "وظائف الكبد والكلى والأملاح",
+  "icon": "liver",
+  "tests": [
+   "LFT With Enzym",
+   "RFT E",
+   "Uric Acid",
+   "Urine General"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 7
+ },
+ {
+  "name": "باقة القلب والدهون",
+  "desc": "تقييم خطر القلب والشرايين",
+  "icon": "heart",
+  "tests": [
+   "Lipid Profile",
+   "Fasting Blood Glucose",
+   "CRP Level",
+   "Creatine Kinase( CK )"
+  ],
+  "price": 0,
+  "active": true,
+  "order": 8
+ }
+]

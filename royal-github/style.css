@@ -1,0 +1,28 @@
+:root{--bg:#F3F7FB;--sf:#fff;--ink:#0E2238;--mu:#556377;--ln:#DDE6EF;--br:#00549C;--bi:#fff;--gd:#B8892B;--ok:#1E6B45}
+@media (prefers-color-scheme:dark){:root{--bg:#08131F;--sf:#0F1E2E;--ink:#EAF2FA;--mu:#9DB0C4;--ln:#1E3348;--br:#5FB0F0;--bi:#08131F;--gd:#E0B357;--ok:#7FD4A6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--br);color:var(--bi);padding:16px 0}
+header .wrap{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+header img{height:44px}
+h2{font-size:18px;margin:22px 0 8px}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+label{display:block;margin-top:12px;font-size:14px;color:var(--mu)}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.card,details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin-bottom:10px;padding:14px 16px}
+details{padding:0}summary{cursor:pointer;display:flex;gap:12px;padding:14px 16px;list-style:none;font-weight:600}
+summary span:first-child{flex:1}.pr{color:var(--br);font-weight:700;white-space:nowrap}
+.bd{padding:0 16px 14px;border-top:1px solid var(--ln);font-size:15px}
+.btn,.mini{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--br);background:var(--br);color:var(--bi);padding:10px 18px;font-weight:600}
+.mini{padding:4px 12px;font-size:13.5px;background:var(--sf);color:var(--ink);border-color:var(--ln);font-weight:500}
+.mini.d{color:#B41824}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.msg{margin-top:10px;font-size:14.5px;color:var(--ok)}.err{color:#B41824}
+.mu{color:var(--mu);font-size:14px}[hidden]{display:none!important}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.chip{flex:none;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:6px 14px}
+.chip[aria-pressed=true]{background:var(--br);color:var(--bi);border-color:var(--br)}
+h3.cat{font-size:16px;margin:18px 0 8px;color:var(--br)}
+.note{background:#FFF4E0;color:#8A5A00;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+@media (prefers-color-scheme:dark){.note{background:#3A2D10;color:#F2C879}}
